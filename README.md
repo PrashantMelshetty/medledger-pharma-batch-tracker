@@ -1,10 +1,10 @@
 # MedLedger — Pharmacy Batch & Expiry Management
 
-MedLedger is a DBMS microproject for pharmacy inventory operations. It receives supplier stock batch-by-batch, records sales using FEFO (First Expired, First Out), blocks expired/insufficient stock, tracks expiry risk, and exposes normalized Oracle data through an Express API and React dashboard.
+MedLedger is a DBMS microproject for pharmacy inventory operations. It receives supplier stock batch-by-batch, records sales using FEFO (First Expired, First Out), blocks expired/insufficient stock, tracks expiry risk, and exposes normalized relational data (SQLite by default for local runs, or Oracle Database 23ai Free when configured) through an Express API and React dashboard.
 
 ## Stack
 
-- Oracle Database 23ai Free
+- SQLite (`node:sqlite`, default local mode — `DB_MODE=sqlite`) / Oracle Database 23ai Free (`DB_MODE=oracle`)
 - Node.js + Express
 - React + TypeScript + Vite
 
@@ -23,9 +23,11 @@ MedLedger is a DBMS microproject for pharmacy inventory operations. It receives 
 - CRUD for medicine and supplier master data
 - Immutable purchase/sale history through the normal UI, preserving auditability
 
-## 1. Start Oracle on macOS with Docker
+## 1. Database Setup (SQLite Default or Oracle 23ai via Docker)
 
-From the project root:
+By default, the backend uses **SQLite** (`DB_MODE=sqlite` in `backend/db.js`) and automatically initializes `database/sqlite/pharma.db` from `database/sqlite/*.sql`, so you can skip Docker and go straight to **2. Start the API**.
+
+To run against **Oracle Database 23ai Free** instead, set `DB_MODE=oracle` in `backend/.env` and start Oracle from the project root:
 
 ```bash
 docker compose up -d
